@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LearnByte V2 — Product Management Cohort</title>
+  <title>LearnByte — Modern Tech & Product Management EdTech</title>
+  
+  <!-- FAVICON: Using Tertiary Logo (The Lifted Pixel Squircle) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232563EB'/%3E%3Crect x='22' y='52' width='24' height='24' rx='6' fill='white'/%3E%3Crect x='52' y='52' width='24' height='24' rx='6' fill='white'/%3E%3Crect x='22' y='22' width='24' height='24' rx='6' fill='white'/%3E%3Crect x='55' y='18' width='24' height='24' rx='6' transform='rotate(8 67 30)' fill='%2310B981'/%3E%3C/svg%3E">
+
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -15,977 +21,955 @@
       theme: {
         extend: {
           colors: {
-            bg: 'var(--bg)',
-            surface: 'var(--surface)',
-            'surface-glass': 'var(--surface-glass)',
-            'surface-hover': 'var(--surface-hover)',
-            text: 'var(--text)',
-            'text-muted': 'var(--text-muted)',
-            border: 'var(--border)',
-            primary: {
-              DEFAULT: 'var(--primary)',
-              hover: 'var(--primary-hover)',
-              muted: 'var(--primary-muted)',
-            },
-            secondary: {
-              DEFAULT: 'var(--secondary)',
-              hover: 'var(--secondary-hover)',
-              muted: 'var(--secondary-muted)',
-            },
-            tertiary: {
-              DEFAULT: 'var(--tertiary)',
-              hover: 'var(--tertiary-hover)',
-              muted: 'var(--tertiary-muted)',
-            },
-            rose: {
-              DEFAULT: 'var(--rose)',
-              hover: 'var(--rose-hover)',
-              muted: 'var(--rose-muted)',
-            },
-            success: 'var(--success)',
-            danger: 'var(--danger)',
+            brand: {
+              blue: '#2563EB',
+              green: '#10B981',
+              navy: '#0F172A',
+              dark: '#080A12',
+              light: '#F8FAFC'
+            }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             display: ['Sora', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          boxShadow: {
-            glass: '0 8px 32px 0 rgba(0, 0, 0, 0.12)',
-            lifted: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+            serif: ['Cinzel', 'serif']
           }
         }
       }
     }
   </script>
   <style>
-    :root {
-      --bg: #F6F7FB;
-      --surface: #FFFFFF;
-      --surface-glass: rgba(255, 255, 255, 0.62);
-      --surface-hover: rgba(240, 243, 250, 0.85);
-      --text: #0B1020;
-      --text-muted: #586177;
-      --border: #E2E5F0;
-      --primary: #5B3DF5;
-      --primary-hover: #482BD9;
-      --primary-muted: rgba(91, 61, 245, 0.1);
-      --secondary: #0E9F8E;
-      --secondary-hover: #0B8072;
-      --secondary-muted: rgba(14, 159, 142, 0.1);
-      --tertiary: #F59E0B;
-      --tertiary-hover: #D97706;
-      --tertiary-muted: rgba(245, 158, 11, 0.1);
-      --rose: #E11D48;
-      --rose-hover: #BE123C;
-      --rose-muted: rgba(225, 29, 72, 0.1);
-      --success: #16A34A;
-      --danger: #DC2626;
-      --glass-border: rgba(255, 255, 255, 0.8);
-      --glass-shadow: 0 12px 36px 0 rgba(11, 16, 32, 0.08);
-    }
-    .dark {
-      --bg: #080A12;
-      --surface: #11141F;
-      --surface-glass: rgba(20, 24, 40, 0.55);
-      --surface-hover: rgba(30, 36, 58, 0.85);
-      --text: #EDEFFA;
-      --text-muted: #9AA3BC;
-      --border: rgba(255, 255, 255, 0.08);
-      --primary: #8C79FF;
-      --primary-hover: #A394FF;
-      --primary-muted: rgba(140, 121, 255, 0.15);
-      --secondary: #2DD4BF;
-      --secondary-hover: #5EEAD4;
-      --secondary-muted: rgba(45, 212, 191, 0.15);
-      --tertiary: #FBBF24;
-      --tertiary-hover: #FCD34D;
-      --tertiary-muted: rgba(251, 191, 36, 0.15);
-      --rose: #FB7185;
-      --rose-hover: #FDA4AF;
-      --rose-muted: rgba(251, 113, 133, 0.15);
-      --success: #4ADE80;
-      --danger: #F87171;
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.45);
-    }
     body {
-      background-color: var(--bg);
-      color: var(--text);
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Sora', sans-serif;
     }
-    .glass-panel {
-      background: var(--surface-glass);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-    .sidebar-expanded {
-      width: 264px !important;
-    }
-    .sidebar-expanded .nav-label {
-      opacity: 1 !important;
-      max-width: 140px !important;
-    }
-    .sidebar-expanded .wordmark {
-      opacity: 1 !important;
-      display: inline-block !important;
-    }
-    .tab-content {
+    .view-section {
       display: none;
     }
-    .tab-content.active {
+    .view-section.active {
       display: block;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-certificate, #printable-certificate * {
+        visibility: visible;
+      }
+      #printable-certificate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col transition-colors duration-200">
+<body class="min-h-screen bg-[#F8FAFC] dark:bg-[#080A12] text-slate-900 dark:text-slate-100 transition-colors duration-200 flex flex-col">
 
-  <!-- 1. GLASS SIDEWAYS NAVIGATION (Desktop floating vertical rail) -->
-  <aside id="glass-nav" class="hidden md:flex fixed left-4 top-4 bottom-4 z-50 flex-col justify-between rounded-[28px] glass-panel w-[76px] px-3 py-5 transition-all duration-300 select-none group">
-    <div class="flex flex-col gap-4">
-      <!-- Brand Logo Tile -->
-      <div class="flex items-center h-12 px-2 overflow-hidden cursor-pointer" onclick="navigateTo('course-player')">
-        <div class="flex items-center gap-3.5">
-          <!-- 2x2 Lifted Pixel Icon -->
-          <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 100 100" fill="none">
-            <rect x="12" y="52" width="34" height="34" rx="8" class="fill-blue-600 dark:fill-blue-500" />
-            <rect x="52" y="52" width="34" height="34" rx="8" class="fill-blue-600 dark:fill-blue-500" />
-            <rect x="12" y="12" width="34" height="34" rx="8" class="fill-blue-600 dark:fill-blue-500" />
-            <rect id="logo-lifted-pixel" x="56" y="6" width="34" height="34" rx="8" transform="rotate(6 73 23)" class="fill-primary" />
-          </svg>
-          <span class="wordmark hidden opacity-0 text-xl font-display font-bold text-text tracking-tight whitespace-nowrap transition-opacity duration-200">
-            Learn<span class="text-primary">Byte</span>
-          </span>
-        </div>
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-[#0F172A]/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      
+      <!-- PRIMARY LOGO (Horizontal Lockup from Brand Board) -->
+      <div class="flex items-center gap-3 cursor-pointer select-none" onclick="showView('home')">
+        <svg class="w-10 h-10 flex-shrink-0" viewBox="0 0 100 100" fill="none">
+          <!-- Top Left Pixel (Blue) -->
+          <rect x="14" y="14" width="32" height="32" rx="7" class="fill-[#2563EB]" />
+          <!-- Bottom Left Pixel (Navy) -->
+          <rect x="14" y="54" width="32" height="32" rx="7" class="fill-[#0F172A] dark:fill-[#1E293B]" />
+          <!-- Bottom Right Pixel (Blue) -->
+          <rect x="54" y="54" width="32" height="32" rx="7" class="fill-[#2563EB]" />
+          <!-- Top Right The Lifted Pixel (Green - lifting off) -->
+          <rect x="58" y="8" width="32" height="32" rx="7" transform="rotate(7 74 24)" class="fill-[#10B981]" />
+        </svg>
+        <span class="text-2xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Learn<span class="text-[#2563EB]">Byte</span>
+        </span>
       </div>
 
-      <div class="w-full h-[1px] bg-border/60"></div>
-
-      <!-- Navigation Items -->
-      <nav class="relative flex flex-col gap-1.5 mt-1" id="nav-list">
-        <div id="lifted-pixel-indicator" class="absolute -left-1 w-1.5 h-8 rounded-full bg-primary transition-all duration-300 ease-out shadow-sm" style="top: 8px;"></div>
-
-        <button onclick="navigateTo('course-player')" id="nav-course-player" class="nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all bg-surface-glass font-semibold text-text border border-border">
-          <div class="w-1 h-3 rounded-full bg-primary mr-2.5 flex-shrink-0"></div>
-          <i data-lucide="play-circle" class="w-5 h-5 text-primary flex-shrink-0"></i>
-          <span class="nav-label opacity-0 max-w-0 ml-3.5 text-sm whitespace-nowrap overflow-hidden transition-all duration-200">PM Classroom</span>
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <button onclick="showView('home')" class="hover:text-[#2563EB] dark:hover:text-white transition-colors">Home</button>
+        <button onclick="showView('classroom')" class="hover:text-[#2563EB] dark:hover:text-white transition-colors flex items-center gap-1.5">
+          <span>PM Course (Free)</span>
+          <span class="text-[10px] bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-1.5 py-0.5 rounded-full font-bold">4 Weeks</span>
         </button>
-
-        <button onclick="navigateTo('curriculum')" id="nav-curriculum" class="nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all text-text-muted hover:text-text hover:bg-surface-glass/60">
-          <div class="w-1 h-3 rounded-full bg-primary mr-2.5 flex-shrink-0 opacity-40"></div>
-          <i data-lucide="calendar" class="w-5 h-5 flex-shrink-0"></i>
-          <span class="nav-label opacity-0 max-w-0 ml-3.5 text-sm whitespace-nowrap overflow-hidden transition-all duration-200">4-Week Cohort</span>
+        <button onclick="showView('bootcamp')" class="hover:text-[#2563EB] dark:hover:text-white transition-colors flex items-center gap-1.5">
+          <span>Live Bootcamp</span>
+          <span class="text-[10px] bg-[#2563EB]/10 text-[#2563EB] border border-[#2563EB]/20 px-1.5 py-0.5 rounded-full font-bold">Pro</span>
         </button>
-
-        <button onclick="navigateTo('admin-dashboard')" id="nav-admin-dashboard" class="nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all text-text-muted hover:text-text hover:bg-surface-glass/60">
-          <div class="w-1 h-3 rounded-full bg-amber-500 mr-2.5 flex-shrink-0 opacity-40"></div>
-          <i data-lucide="shield-alert" class="w-5 h-5 flex-shrink-0"></i>
-          <span class="nav-label opacity-0 max-w-0 ml-3.5 text-sm whitespace-nowrap overflow-hidden transition-all duration-200">Admin Control</span>
-        </button>
-
-        <button onclick="navigateTo('community')" id="nav-community" class="nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all text-text-muted hover:text-text hover:bg-surface-glass/60">
-          <div class="w-1 h-3 rounded-full bg-secondary mr-2.5 flex-shrink-0 opacity-40"></div>
-          <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
-          <span class="nav-label opacity-0 max-w-0 ml-3.5 text-sm whitespace-nowrap overflow-hidden transition-all duration-200">Community</span>
-        </button>
-
-        <button onclick="navigateTo('careers')" id="nav-careers" class="nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all text-text-muted hover:text-text hover:bg-surface-glass/60">
-          <div class="w-1 h-3 rounded-full bg-rose mr-2.5 flex-shrink-0 opacity-40"></div>
-          <i data-lucide="briefcase" class="w-5 h-5 flex-shrink-0"></i>
-          <span class="nav-label opacity-0 max-w-0 ml-3.5 text-sm whitespace-nowrap overflow-hidden transition-all duration-200">Careers</span>
+        <button onclick="showView('certificate-claim')" class="hover:text-[#2563EB] dark:hover:text-white transition-colors">Certification</button>
+        <button onclick="showView('admin')" class="text-amber-500 hover:text-amber-400 font-bold flex items-center gap-1">
+          <i data-lucide="shield" class="w-4 h-4"></i> Admin Panel
         </button>
       </nav>
-    </div>
 
-    <!-- Bottom Controls -->
-    <div class="flex flex-col gap-2 pt-4 border-t border-border/60">
-      <button onclick="toggleTheme()" class="flex items-center gap-3 w-full h-11 px-3 rounded-2xl text-text-muted hover:text-text hover:bg-surface-glass transition-colors">
-        <i id="theme-icon" data-lucide="sun" class="w-5 h-5 flex-shrink-0 text-amber-400"></i>
-        <span class="nav-label opacity-0 max-w-0 text-sm whitespace-nowrap overflow-hidden transition-all duration-200">Toggle Theme</span>
-      </button>
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Toggle Theme">
+          <i data-lucide="sun" id="theme-icon" class="w-4 h-4 text-amber-500"></i>
+        </button>
 
-      <div class="flex items-center gap-3 w-full h-12 px-2.5 rounded-2xl text-text-muted hover:text-text hover:bg-surface-glass transition-colors cursor-pointer" onclick="openModal('supabase-modal')">
-        <div class="relative w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-emerald-400 p-[1.5px] flex-shrink-0">
-          <div class="w-full h-full rounded-[10px] bg-surface flex items-center justify-center font-display font-semibold text-xs text-text">
-            PM
-          </div>
-          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-surface"></span>
-        </div>
-        <div class="nav-label opacity-0 max-w-0 text-left overflow-hidden transition-all duration-200">
-          <p class="text-xs font-semibold text-text truncate">Ayodeji (Admin)</p>
-          <p class="text-[10px] text-emerald-400">Supabase Setup</p>
+        <!-- Dynamic User Status -->
+        <div id="nav-user-actions" class="flex items-center gap-2">
+          <button onclick="showView('auth')" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Sign In
+          </button>
+          <button onclick="showView('classroom')" class="px-5 py-2.5 text-xs font-bold rounded-xl bg-[#2563EB] text-white hover:bg-blue-700 shadow-sm shadow-blue-500/20 transition-all">
+            Start Learning
+          </button>
         </div>
       </div>
     </div>
-  </aside>
+  </header>
 
-  <!-- MOBILE BOTTOM DOCK -->
-  <nav class="md:hidden fixed bottom-4 left-4 right-4 z-50 h-16 rounded-2xl glass-panel px-3 flex items-center justify-around shadow-glass border border-border">
-    <button onclick="navigateTo('course-player')" class="p-2 text-primary"><i data-lucide="play-circle" class="w-6 h-6"></i></button>
-    <button onclick="navigateTo('curriculum')" class="p-2 text-text-muted"><i data-lucide="calendar" class="w-6 h-6"></i></button>
-    <button onclick="navigateTo('admin-dashboard')" class="p-2 text-text-muted"><i data-lucide="shield-alert" class="w-6 h-6"></i></button>
-    <button onclick="navigateTo('community')" class="p-2 text-text-muted"><i data-lucide="users" class="w-6 h-6"></i></button>
-    <button onclick="toggleTheme()" class="p-2 text-text-muted"><i data-lucide="sun" class="w-6 h-6 text-amber-400"></i></button>
-  </nav>
+  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
 
-  <!-- MAIN WRAPPER -->
-  <div class="md:pl-24 flex-1 flex flex-col">
-    <!-- TOP NAVBAR -->
-    <header class="sticky top-0 z-40 w-full glass-panel border-b border-border/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('course-player')">
-          <span class="font-display font-bold text-xl text-text">Learn<span class="text-primary">Byte</span></span>
-          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-            Product Management Bootcamp
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <div id="view-home" class="view-section active space-y-20">
+      
+      <!-- HERO SECTION -->
+      <section class="text-center space-y-6 pt-6 max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-[#2563EB]">
+          <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+          <span>Cohort 1 Now Open • 100% Free Video Course</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+          Master Product Management.<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-blue-500 to-[#10B981]">
+            Build Real Products. Get Certified.
+          </span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          LearnByte delivers practical, industry-standard tech training. Start with our free 4-week Product Management course, submit weekly PRDs, take quizzes, and earn your verified certificate.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button onclick="showView('classroom')" class="px-7 py-3.5 rounded-xl text-sm font-bold bg-[#2563EB] text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all flex items-center gap-2">
+            <span>Access Free PM Course</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showView('bootcamp')" class="px-7 py-3.5 rounded-xl text-sm font-bold bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-all flex items-center gap-2">
+            <i data-lucide="video" class="w-4 h-4 text-[#2563EB]"></i>
+            <span>Join Live Bootcamp</span>
+          </button>
+        </div>
+
+        <!-- Metric Highlights -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 text-left">
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">FREE COURSE</p>
+            <p class="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">4 Weeks</p>
+            <p class="text-xs text-emerald-500 mt-0.5">Pre-recorded on YouTube</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">PRACTICAL WORK</p>
+            <p class="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">4 PRDs</p>
+            <p class="text-xs text-slate-500 mt-0.5">PDF assignments & review</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">KNOWLEDGE CHECKS</p>
+            <p class="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">Weekly Quizzes</p>
+            <p class="text-xs text-slate-500 mt-0.5">Instant scoring engine</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">VERIFICATION</p>
+            <p class="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">Official Cert</p>
+            <p class="text-xs text-[#2563EB] mt-0.5">Paid tamper-proof credential</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW THE 4-WEEK PROGRAM WORKS (THE ALGORITHM) -->
+      <section class="space-y-8">
+        <div class="text-center max-w-xl mx-auto space-y-2">
+          <h2 class="text-3xl font-display font-bold text-slate-900 dark:text-white">How The Program Works</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            A disciplined, cohort-based system to ensure you actually complete the course.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 relative">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-[#2563EB] font-display font-bold flex items-center justify-center text-lg mb-4">1</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Weekly YouTube Classes</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Classes release each week. Watch pre-recorded deep dives inside the app directly from our official YouTube channel.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 relative">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 font-display font-bold flex items-center justify-center text-lg mb-4">2</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Locked Progression</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Week 1 starts unlocked. Remaining weeks stay locked until their unlock date, preventing cramming and building consistency.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 relative">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 font-display font-bold flex items-center justify-center text-lg mb-4">3</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">PDF Submissions & Quiz</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Submit your weekly PRD assignments as PDF links and take a quick quiz to cement the week's concepts before advancing.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 relative">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-[#10B981] font-display font-bold flex items-center justify-center text-lg mb-4">4</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Pre-Designed Certificate</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Classes are 100% free. Once you finish all 4 weeks, unlock your pre-designed verifiable certificate by entering your name and paying the fee.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED COURSE BANNER -->
+      <section class="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white p-8 sm:p-12 border border-slate-800 shadow-2xl relative overflow-hidden">
+        <div class="max-w-2xl space-y-4">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            Available Course • 100% Free
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">
+            Product Management Masterclass: From Problem Discovery to Scale
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            The flagship course built for African tech talent. Master user research, write bulletproof PRDs, prioritize backlogs using RICE, run agile sprints, and prepare your capstone case study.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="showView('classroom')" class="px-6 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-600 font-bold text-xs transition-colors">
+              Enter Week 1 Classroom
+            </button>
+            <button onclick="showView('bootcamp')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-bold text-xs transition-colors">
+              Want Live Coaching? View Bootcamp
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. STUDENT CLASSROOM & DASHBOARD ==================== -->
+    <div id="view-classroom" class="view-section space-y-8">
+      
+      <!-- Classroom Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">PM Student Classroom</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+              Active Cohort
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Watch your weekly YouTube classes, complete your quiz, and submit your weekly PDF assignment to unlock certificates.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-500 dark:text-slate-400">Student: <strong class="text-slate-900 dark:text-white" id="student-display-name">Ayodeji Adeleke</strong></span>
+          <button onclick="showView('certificate-claim')" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">
+            View Certificate Status
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-WEEK TABS SWITCHER -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Week 1 Tab -->
+        <button onclick="switchClassWeek(1)" id="tab-btn-week-1" class="p-4 rounded-2xl border-2 border-[#2563EB] bg-blue-500/5 text-left transition-all">
+          <div class="flex items-center justify-between text-xs font-bold text-[#2563EB]">
+            <span>WEEK 1</span>
+            <span class="text-emerald-500 flex items-center gap-1"><i data-lucide="unlock" class="w-3.5 h-3.5"></i> Unlocked</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">Foundations & PRD</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Customer Discovery & 1-Page PRD</p>
+        </button>
+
+        <!-- Week 2 Tab -->
+        <button onclick="switchClassWeek(2)" id="tab-btn-week-2" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-left transition-all opacity-85">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>WEEK 2</span>
+            <span id="week-2-lock-badge" class="text-amber-500 flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Locked</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">Strategy & RICE</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Roadmapping & Metrics</p>
+        </button>
+
+        <!-- Week 3 Tab -->
+        <button onclick="switchClassWeek(3)" id="tab-btn-week-3" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-left transition-all opacity-75">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>WEEK 3</span>
+            <span id="week-3-lock-badge" class="text-slate-400 flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Locked</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">Design & Agile</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Figma Wireframes & Sprints</p>
+        </button>
+
+        <!-- Week 4 Tab -->
+        <button onclick="switchClassWeek(4)" id="tab-btn-week-4" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-left transition-all opacity-75">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>WEEK 4</span>
+            <span id="week-4-lock-badge" class="text-slate-400 flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Locked</span>
+          </div>
+          <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">GTM & Portfolio</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Product Launch & Demo Day</p>
+        </button>
+      </div>
+
+      <!-- ACTIVE WEEK CLASS CONTENT -->
+      <div id="classroom-content-area" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Video Player & Resources (2 Cols) -->
+        <div class="lg:col-span-2 space-y-6">
+          
+          <!-- YouTube Iframe Embed -->
+          <div class="rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl aspect-video relative">
+            <iframe 
+              id="classroom-yt-iframe"
+              class="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/fA3tG34wM78?rel=0&modestbranding=1" 
+              title="LearnByte Product Management Class" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- YouTube Channel Link & Class Info -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <span class="text-xs font-bold text-[#2563EB]" id="active-week-class-label">WEEK 1 CLASS</span>
+                <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white mt-1" id="active-class-title">
+                  1.1 What is Product Management & The PM Mindset
+                </h2>
+              </div>
+              <a id="active-yt-channel-link" href="https://www.youtube.com" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 self-start sm:self-auto shadow-sm">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+                <span>Subscribe on YouTube</span>
+              </a>
+            </div>
+
+            <!-- Notes & Template Links -->
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Class Notes & Deliverables</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed" id="active-class-notes">
+                In this video class, we cover customer problem discovery, differentiating between features and outcomes, and formulating the core hypothesis for your 1-page PRD.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Assessments Sidebar (PDF Upload & Quiz) -->
+        <div class="space-y-6">
+          
+          <!-- PDF Assessment Submission Card -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="file-up" class="w-4 h-4 text-[#2563EB]"></i>
+                <span>PDF Assessment</span>
+              </h3>
+              <span id="pdf-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                Not Submitted
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-600 dark:text-slate-400" id="weekly-pdf-prompt">
+              Submit your <strong>Week 1 PRD (PDF or Google Doc link)</strong> for mentor grading.
+            </p>
+
+            <div class="space-y-2">
+              <label class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Google Drive / Notion / PDF Link:</label>
+              <input type="url" id="pdf-submission-input" placeholder="https://drive.google.com/file/..." class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-mono">
+            </div>
+
+            <button onclick="submitPdfAssessment()" class="w-full py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Submit Assignment</span>
+            </button>
+          </div>
+
+          <!-- Weekly Quiz Card -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="help-circle" class="w-4 h-4 text-purple-500"></i>
+                <span>Weekly Quiz</span>
+              </h3>
+              <span id="quiz-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20">
+                Pending
+              </span>
+            </div>
+
+            <div id="quiz-container" class="space-y-3">
+              <p class="text-xs font-semibold text-slate-900 dark:text-white" id="quiz-question-text">
+                1. Which of the following is the primary responsibility of a Product Manager?
+              </p>
+              <div class="space-y-1.5 text-xs" id="quiz-options">
+                <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-[#2563EB]">
+                  <input type="radio" name="quiz-opt" value="0" class="text-[#2563EB]">
+                  <span>Writing backend SQL database queries</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-[#2563EB]">
+                  <input type="radio" name="quiz-opt" value="1" class="text-[#2563EB]">
+                  <span>Defining the 'Why' & 'What' to solve real user problems</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-[#2563EB]">
+                  <input type="radio" name="quiz-opt" value="2" class="text-[#2563EB]">
+                  <span>Drawing final vector graphics in Adobe Illustrator</span>
+                </label>
+              </div>
+              <button onclick="submitQuiz()" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition-colors">
+                Submit Quiz
+              </button>
+            </div>
+            
+            <div id="quiz-passed-msg" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-500 font-semibold text-center">
+              ✓ Passed! Score: 100%. Assessment recorded.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. LIVE BOOTCAMP (PAID TRACK WITH LIVE CLASSES) ==================== -->
+    <div id="view-bootcamp" class="view-section space-y-10">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#2563EB]/10 text-[#2563EB] border border-[#2563EB]/20">
+          Executive Live Program
+        </span>
+        <h1 class="text-4xl font-display font-extrabold text-slate-900 dark:text-white">
+          LearnByte Live PM Bootcamp
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          While the self-paced YouTube course is 100% free, our Live Bootcamp offers intensive weekend live video sessions, real-time PRD teardowns with seasoned PM leaders, team capstone building, and a guaranteed Live Bootcamp Certificate.
+        </p>
+      </div>
+
+      <!-- Comparison: Free vs Live Bootcamp -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Free YouTube Cohort -->
+        <div class="p-8 rounded-3xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-6">
+          <div>
+            <h3 class="text-xl font-display font-bold text-slate-900 dark:text-white">Basic YouTube Cohort</h3>
+            <p class="text-xs text-slate-500 mt-1">Pre-recorded 4-week structured program</p>
+          </div>
+          <p class="text-3xl font-display font-extrabold text-slate-900 dark:text-white">₦0 <span class="text-xs text-slate-400 font-normal">/ Free</span></p>
+          <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Full access to 4 weeks of video classes</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Weekly PDF assignment submissions</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Weekly quizzes & progress gating</li>
+            <li class="flex items-center gap-2 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i> No live interactive sessions</li>
+            <li class="flex items-center gap-2 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i> Certificate requires paid upgrade</li>
+          </ul>
+          <button onclick="showView('classroom')" class="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-xs hover:bg-slate-200 transition-colors">
+            Start Free Course
+          </button>
+        </div>
+
+        <!-- Live Paid Bootcamp -->
+        <div class="p-8 rounded-3xl bg-gradient-to-b from-blue-500/10 to-transparent bg-white dark:bg-[#0F172A] border-2 border-[#2563EB] space-y-6 shadow-xl relative">
+          <span class="absolute -top-3 right-6 px-3 py-1 rounded-full text-[10px] font-extrabold bg-[#2563EB] text-white uppercase tracking-wider">
+            Most Popular
+          </span>
+          <div>
+            <h3 class="text-xl font-display font-bold text-slate-900 dark:text-white">Live PM Executive Bootcamp</h3>
+            <p class="text-xs text-slate-500 mt-1">Live weekend sessions + 1-on-1 mentorship</p>
+          </div>
+          <p class="text-3xl font-display font-extrabold text-[#2563EB]">₦75,000 <span class="text-xs text-slate-400 font-normal">/ One-time</span></p>
+          <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> <strong>Live weekend coaching calls</strong> with Lead PMs</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Direct 1-on-1 PRD reviews & video feedback</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Live Capstone Demo Day with hiring managers</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> <strong>Official Live Bootcamp Certificate included</strong></li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Verified hiring referral in Careers board</li>
+          </ul>
+          <button onclick="openPaystackLiveModal()" class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-md shadow-blue-500/25">
+            Enroll in Live Bootcamp (₦75,000)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. CERTIFICATE GENERATION & CLAIM VIEW ==================== -->
+    <div id="view-certificate-claim" class="view-section space-y-10">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+          Official Certification Engine
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
+          Generate Your Predesigned Certificate
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Because our 4-week YouTube course is free, certification is an optional paid verification fee (₦15,000). Enter your full legal name below to generate your official, tamper-proof credential.
+        </p>
+      </div>
+
+      <!-- Name Input & Paystack Trigger Card -->
+      <div class="max-w-xl mx-auto p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4 shadow-lifted">
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold text-slate-800 dark:text-slate-200">Full Name on Certificate:</label>
+          <input type="text" id="cert-recipient-name" value="Ayodeji Adeleke" oninput="updateCertPreview()" placeholder="Enter your full name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white">
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <span>Certification Fee: <strong>₦15,000 NGN</strong></span>
+          <button onclick="payForCertificate()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-sm">
+            Pay & Issue Official Certificate
+          </button>
+        </div>
+      </div>
+
+      <!-- THE PREDESIGNED CERTIFICATE (Live preview & printable) -->
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display font-bold text-sm text-slate-700 dark:text-slate-300">Official Certificate Preview</h3>
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+          </button>
+        </div>
+
+        <div id="printable-certificate" class="rounded-3xl bg-[#0F172A] text-white p-10 sm:p-14 border-8 border-slate-800 shadow-2xl relative overflow-hidden text-center space-y-6">
+          
+          <!-- Decorative Inner Gold Border -->
+          <div class="absolute inset-4 border-2 border-amber-500/30 rounded-2xl pointer-events-none"></div>
+
+          <!-- SECONDARY LOGO (Centered Stacked Lockup from Brand Board) -->
+          <div class="flex flex-col items-center justify-center gap-2">
+            <svg class="w-14 h-14" viewBox="0 0 100 100" fill="none">
+              <rect x="14" y="14" width="32" height="32" rx="7" fill="#2563EB" />
+              <rect x="14" y="54" width="32" height="32" rx="7" fill="#1E293B" />
+              <rect x="54" y="54" width="32" height="32" rx="7" fill="#2563EB" />
+              <rect x="58" y="8" width="32" height="32" rx="7" transform="rotate(7 74 24)" fill="#10B981" />
+            </svg>
+            <span class="text-xl font-display font-extrabold tracking-tight text-white">
+              Learn<span class="text-[#2563EB]">Byte</span>
+            </span>
+            <span class="text-[10px] tracking-widest text-slate-400 uppercase font-mono">Academy of Tech & Product</span>
+          </div>
+
+          <!-- Title -->
+          <div class="space-y-1">
+            <p class="font-serif text-xs tracking-[0.25em] text-amber-400 uppercase">Certificate of Completion</p>
+            <p class="text-xs text-slate-400">This certifies that</p>
+          </div>
+
+          <!-- DYNAMIC RECIPIENT NAME -->
+          <div class="py-2">
+            <h2 id="cert-rendered-name" class="font-serif text-3xl sm:text-4xl font-bold tracking-wide text-white border-b-2 border-amber-500/40 inline-block px-8 pb-2">
+              Ayodeji Adeleke
+            </h2>
+          </div>
+
+          <!-- Course description -->
+          <p class="text-xs text-slate-300 max-w-xl mx-auto leading-relaxed">
+            has successfully completed the intensive 4-week cohort curriculum in 
+            <strong class="text-white">Product Management: From Problem Discovery to Scale</strong>, 
+            demonstrating mastery in customer research, PRD documentation, RICE backlog prioritization, and agile delivery.
+          </p>
+
+          <!-- Footer Seals & Signatures -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800 max-w-xl mx-auto text-left text-xs">
+            <div>
+              <p class="font-serif font-bold text-white">Ayodeji</p>
+              <p class="text-[10px] text-slate-500">Lead Instructor & Founder</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 rounded-full border-2 border-amber-400/50 bg-amber-400/10 flex items-center justify-center mx-auto text-[10px] font-bold text-amber-300">
+                VERIFIED
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-mono text-[10px] text-slate-400" id="cert-code-stamp">ID: LB-PM-2026-X89</p>
+              <p class="text-[10px] text-slate-500">Issued: Nov 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. ADMIN CONTROL DASHBOARD ==================== -->
+    <div id="view-admin" class="view-section space-y-8">
+      
+      <!-- Admin Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">Admin Management Hub</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+              Instructor Only
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Upload your weekly class YouTube links, inspect student PDF submissions, grade quizzes, and manage live bootcamps.
+          </p>
+        </div>
+
+        <button onclick="saveAdminSettings()" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs shadow-sm hover:bg-blue-700 transition-colors">
+          Save All Changes
+        </button>
+      </div>
+
+      <!-- YOUTUBE LINK UPLOADER / MANAGER -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="youtube" class="w-5 h-5 text-red-600"></i>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">
+              Manage Weekly Class YouTube Video Links
+            </h3>
+          </div>
+          <span class="text-xs text-emerald-500 font-semibold">Updates live across all student dashboards</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <!-- Week 1 YouTube Link -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between font-bold">
+              <span class="text-[#2563EB]">Week 1 Class YouTube Link:</span>
+              <span class="text-emerald-500 text-[10px]">ACTIVE</span>
+            </div>
+            <input type="text" id="admin-yt-week-1" value="https://www.youtube.com/watch?v=fA3tG34wM78" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 text-xs font-mono">
+            <p class="text-[10px] text-slate-400">Class 1: PM Mindset & User Discovery</p>
+          </div>
+
+          <!-- Week 2 YouTube Link -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between font-bold">
+              <span class="text-amber-500">Week 2 Class YouTube Link:</span>
+              <span class="text-slate-400 text-[10px]">LOCKED FOR STUDENTS</span>
+            </div>
+            <input type="text" id="admin-yt-week-2" value="https://www.youtube.com/watch?v=1hHMwLxN6EM" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 text-xs font-mono">
+            <p class="text-[10px] text-slate-400">Class 2: North Star Metrics & RICE Matrix</p>
+          </div>
+
+          <!-- Week 3 YouTube Link -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between font-bold">
+              <span class="text-slate-400">Week 3 Class YouTube Link:</span>
+              <span class="text-slate-400 text-[10px]">SCHEDULED (DEC 8)</span>
+            </div>
+            <input type="text" id="admin-yt-week-3" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 text-xs font-mono">
+            <p class="text-[10px] text-slate-400">Class 3: Figma Wireframing & Agile Sprints</p>
+          </div>
+
+          <!-- Week 4 YouTube Link -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between font-bold">
+              <span class="text-slate-400">Week 4 Class YouTube Link:</span>
+              <span class="text-slate-400 text-[10px]">SCHEDULED (DEC 15)</span>
+            </div>
+            <input type="text" id="admin-yt-week-4" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-300 dark:border-slate-700 text-xs font-mono">
+            <p class="text-[10px] text-slate-400">Class 4: GTM Launch & Capstone Portfolio</p>
+          </div>
+        </div>
+
+        <button onclick="applyAdminYouTubeUpdates()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="check" class="w-4 h-4"></i> Apply YouTube Links to Classroom
+        </button>
+      </div>
+
+      <!-- STUDENT ASSESSMENT REVIEW TABLE -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">
+            Student Submissions & Certificate Approval Queue
+          </h3>
+          <span class="text-xs text-slate-400 font-mono">Total Submissions: 14</span>
+        </div>
+
+        <div class="overflow-x-auto text-xs">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-semibold">
+                <th class="pb-3">Student Name</th>
+                <th class="pb-3">Week 1 PRD Link</th>
+                <th class="pb-3">Quiz Score</th>
+                <th class="pb-3">Certificate Paid</th>
+                <th class="pb-3 text-right">Admin Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-semibold text-slate-900 dark:text-white">Ayodeji Adeleke</td>
+                <td class="py-3 text-[#2563EB] font-mono"><a href="#" target="_blank" class="hover:underline">View PRD Document (PDF)</a></td>
+                <td class="py-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-bold">100%</span></td>
+                <td class="py-3 text-emerald-500 font-bold">Paid ₦15,000</td>
+                <td class="py-3 text-right">
+                  <button onclick="alert('Student certificate verified and stamped!')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">Approve</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 font-semibold text-slate-900 dark:text-white">Chioma Nwosu</td>
+                <td class="py-3 text-[#2563EB] font-mono"><a href="#" target="_blank" class="hover:underline">View PRD Document (PDF)</a></td>
+                <td class="py-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-bold">90%</span></td>
+                <td class="py-3 text-slate-400">Pending</td>
+                <td class="py-3 text-right">
+                  <button onclick="alert('Feedback sent to student!')" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px]">Review</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6. AUTH MODAL (SIGN IN / SIGN UP) ==================== -->
+    <div id="view-auth" class="view-section py-8">
+      <div class="max-w-md mx-auto p-8 rounded-3xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 text-center">
+        
+        <!-- SECONDARY LOGO (Centered Stacked Lockup from Brand Board) -->
+        <div class="flex flex-col items-center justify-center gap-2">
+          <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none">
+            <rect x="14" y="14" width="32" height="32" rx="7" fill="#2563EB" />
+            <rect x="14" y="54" width="32" height="32" rx="7" class="fill-[#0F172A] dark:fill-slate-700" />
+            <rect x="54" y="54" width="32" height="32" rx="7" fill="#2563EB" />
+            <rect x="58" y="8" width="32" height="32" rx="7" transform="rotate(7 74 24)" fill="#10B981" />
+          </svg>
+          <span class="text-xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Learn<span class="text-[#2563EB]">Byte</span>
           </span>
         </div>
 
-        <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
-          <button onclick="navigateTo('course-player')" class="px-3 py-1.5 rounded-xl hover:bg-surface-glass text-text-muted hover:text-text transition-colors">Classroom</button>
-          <button onclick="navigateTo('curriculum')" class="px-3 py-1.5 rounded-xl hover:bg-surface-glass text-text-muted hover:text-text transition-colors">4-Week Cohort</button>
-          <button onclick="navigateTo('admin-dashboard')" class="px-3 py-1.5 rounded-xl hover:bg-surface-glass text-amber-500 font-semibold transition-colors flex items-center gap-1.5">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Control
-          </button>
-          <button onclick="openModal('supabase-modal')" class="px-3 py-1.5 rounded-xl text-emerald-400 font-mono text-xs hover:bg-surface-glass transition-colors">
-            ⚡ Connect Supabase
-          </button>
-        </nav>
-
-        <div class="flex items-center gap-3">
-          <button onclick="toggleTheme()" class="p-2 rounded-xl text-text-muted hover:text-text hover:bg-surface-glass border border-border">
-            <i data-lucide="moon" class="w-4 h-4"></i>
-          </button>
-          <button onclick="openModal('paystack-modal')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-white hover:opacity-90 shadow-sm shadow-primary/30 flex items-center gap-1.5">
-            <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
-            Certification Track (₦35,000)
-          </button>
+        <div>
+          <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">Sign In to Your Dashboard</h2>
+          <p class="text-xs text-slate-500 mt-1">Access weekly classes, quizzes, and assessments</p>
         </div>
-      </div>
-    </header>
 
-    <!-- CONTENT WRAPPER -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
-
-      <!-- ==================== TAB 1: PRODUCT MANAGEMENT CLASSROOM (YOUTUBE IFRAME) ==================== -->
-      <div id="tab-course-player" class="tab-content active space-y-8">
-        
-        <!-- YOUTUBE CHANNEL SPOTLIGHT BANNER -->
-        <div class="p-4 rounded-2xl bg-gradient-to-r from-red-600/10 via-primary/10 to-transparent border border-red-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-red-600/30">
-              <i data-lucide="youtube" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-display font-bold text-sm text-text">Ayodeji's YouTube Channel Integration</h3>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-600/20 text-red-500 border border-red-600/30">Official Channel</span>
-              </div>
-              <p class="text-xs text-text-muted mt-0.5">
-                Students watch all weekly classes right here on LearnByte while boosting views & subscribers on YouTube!
-              </p>
-            </div>
+        <div class="space-y-3 text-left">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Email Address</label>
+            <input type="email" value="ayodeji@learnbyte.com" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">
           </div>
-          <div class="flex items-center gap-2.5">
-            <a href="https://www.youtube.com" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="bell" class="w-3.5 h-3.5"></i>
-              Subscribe on YouTube
-            </a>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
+            <input type="password" value="••••••••••••" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">
           </div>
         </div>
 
-        <!-- MAIN VIDEO PLAYER & LESSON SIDEBAR -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Video & Lesson Details (Col 1-2) -->
-          <div class="lg:col-span-2 space-y-6">
-            <!-- Responsive Embedded YouTube Player -->
-            <div class="rounded-2xl overflow-hidden bg-black border border-border shadow-2xl relative aspect-video group">
-              <iframe 
-                id="main-yt-iframe"
-                class="w-full h-full"
-                src="https://www.youtube-nocookie.com/embed/fA3tG34wM78?rel=0&modestbranding=1" 
-                title="Product Management Masterclass - Week 1" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowfullscreen>
-              </iframe>
-            </div>
+        <button onclick="loginUser('Ayodeji Adeleke')" class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-sm">
+          Sign In as Student
+        </button>
 
-            <!-- Video Info & Actions -->
-            <div class="p-6 rounded-2xl bg-surface border border-border shadow-lifted space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                      Week 1 • Class 1 of 3
-                    </span>
-                    <span class="text-xs text-text-muted">28 mins</span>
-                  </div>
-                  <h2 id="current-lesson-title" class="text-2xl font-display font-bold text-text mt-1.5">
-                    1.1 What is Product Management & The PM Mindset
-                  </h2>
-                </div>
-
-                <div class="flex items-center gap-2">
-                  <button id="btn-complete-lesson" onclick="toggleLessonComplete()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors flex items-center gap-1.5 shadow-sm">
-                    <i data-lucide="check" class="w-4 h-4"></i>
-                    <span>Mark Complete</span>
-                  </button>
-                  <button onclick="nextLesson()" class="px-4 py-2 rounded-xl bg-surface border border-border text-xs font-semibold text-text hover:bg-surface-hover transition-colors flex items-center gap-1">
-                    <span>Next Class</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Lesson Summary & Resources Tabs -->
-              <div class="space-y-3">
-                <h4 class="font-display font-semibold text-sm text-text">Class Summary & Key Learnings</h4>
-                <p class="text-xs text-text-muted leading-relaxed">
-                  In this foundational class, we unpack the core responsibilities of a Product Manager in modern technology teams. We explore the intersection of Business Viability, User Desirability, and Technical Feasibility, breaking down why PMs must focus on outcomes over outputs.
-                </p>
-
-                <!-- Downloadable Resources -->
-                <div class="pt-2 space-y-2">
-                  <h5 class="text-xs font-semibold text-text uppercase tracking-wider">Class Resources & Templates</h5>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <div class="p-3 rounded-xl bg-surface-glass border border-border flex items-center justify-between cursor-pointer hover:border-primary/50 transition-colors">
-                      <div class="flex items-center gap-2.5">
-                        <i data-lucide="file-text" class="w-4 h-4 text-primary"></i>
-                        <span class="text-xs font-medium text-text">1-Page PRD Starter Template.docx</span>
-                      </div>
-                      <i data-lucide="download" class="w-3.5 h-3.5 text-text-muted"></i>
-                    </div>
-                    <div class="p-3 rounded-xl bg-surface-glass border border-border flex items-center justify-between cursor-pointer hover:border-secondary/50 transition-colors">
-                      <div class="flex items-center gap-2.5">
-                        <i data-lucide="figma" class="w-4 h-4 text-secondary"></i>
-                        <span class="text-xs font-medium text-text">Customer Persona Canvas.fig</span>
-                      </div>
-                      <i data-lucide="external-link" class="w-3.5 h-3.5 text-text-muted"></i>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cohort Lessons Playlist Sidebar (Col 3) -->
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-surface border border-border shadow-lifted">
-              <div class="flex items-center justify-between pb-3 border-b border-border">
-                <div>
-                  <h4 class="font-display font-bold text-sm text-text">Cohort Curriculum</h4>
-                  <p class="text-[11px] text-text-muted">Week 1 of 4 Unlocked</p>
-                </div>
-                <span class="text-xs font-bold text-primary font-mono" id="cohort-progress-pct">33% Done</span>
-              </div>
-
-              <!-- Week 1 Lessons (UNLOCKED) -->
-              <div class="mt-4 space-y-2">
-                <div class="flex items-center justify-between text-xs font-semibold text-primary">
-                  <span>WEEK 1: PRODUCT FOUNDATIONS</span>
-                  <span class="text-[10px] text-emerald-500 font-bold">UNLOCKED</span>
-                </div>
-
-                <div onclick="selectLesson(1)" class="p-3 rounded-xl bg-primary/10 border border-primary/30 cursor-pointer space-y-1 transition-all">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-semibold text-primary">1.1 The PM Mindset</span>
-                    <span class="text-[10px] text-primary font-mono">28m</span>
-                  </div>
-                  <p class="text-[11px] text-text-muted line-clamp-1">What is Product Management & The PM Triad</p>
-                </div>
-
-                <div onclick="selectLesson(2)" class="p-3 rounded-xl bg-surface-glass border border-border hover:border-primary/40 cursor-pointer space-y-1 transition-all">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-semibold text-text">1.2 User Research & Discovery</span>
-                    <span class="text-[10px] text-text-muted font-mono">32m</span>
-                  </div>
-                  <p class="text-[11px] text-text-muted line-clamp-1">The Mom Test & customer interview frameworks</p>
-                </div>
-
-                <div onclick="selectLesson(3)" class="p-3 rounded-xl bg-surface-glass border border-border hover:border-primary/40 cursor-pointer space-y-1 transition-all">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-semibold text-text">1.3 Writing Your First PRD</span>
-                    <span class="text-[10px] text-text-muted font-mono">26m</span>
-                  </div>
-                  <p class="text-[11px] text-text-muted line-clamp-1">Defining problem, MVP scope, and metrics</p>
-                </div>
-              </div>
-
-              <!-- Week 2 (LOCKED) -->
-              <div class="mt-6 pt-4 border-t border-border space-y-2" id="week2-sidebar-card">
-                <div class="flex items-center justify-between text-xs font-semibold text-text-muted">
-                  <span class="flex items-center gap-1.5">
-                    <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-500"></i>
-                    <span>WEEK 2: STRATEGY & METRICS</span>
-                  </span>
-                  <span class="text-[10px] text-amber-500 font-mono" id="week2-status-badge">LOCKED</span>
-                </div>
-                <p class="text-[11px] text-text-muted" id="week2-countdown-text">
-                  ⏳ Unlocks next Monday at 9:00 AM WAT
-                </p>
-                <div class="p-3 rounded-xl bg-surface/50 border border-dashed border-border text-xs text-text-muted opacity-70">
-                  <p class="font-medium">2.1 North Star Metrics & OKRs</p>
-                  <p class="font-medium mt-1">2.2 RICE Prioritization Matrix</p>
-                </div>
-              </div>
-
-              <!-- Week 3 & 4 (LOCKED) -->
-              <div class="mt-4 pt-4 border-t border-border space-y-2">
-                <div class="flex items-center justify-between text-xs font-semibold text-text-muted">
-                  <span class="flex items-center gap-1.5">
-                    <i data-lucide="lock" class="w-3.5 h-3.5 text-text-muted"></i>
-                    <span>WEEK 3: DESIGN & AGILE</span>
-                  </span>
-                  <span class="text-[10px] text-text-muted font-mono">Dec 8</span>
-                </div>
-                <div class="flex items-center justify-between text-xs font-semibold text-text-muted pt-2">
-                  <span class="flex items-center gap-1.5">
-                    <i data-lucide="lock" class="w-3.5 h-3.5 text-text-muted"></i>
-                    <span>WEEK 4: LAUNCH & GTM</span>
-                  </span>
-                  <span class="text-[10px] text-text-muted font-mono">Dec 15</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== TAB 2: 4-WEEK COHORT OVERVIEW & UNLOCK SCHEDULE ==================== -->
-      <div id="tab-curriculum" class="tab-content space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <h2 class="text-3xl font-display font-bold text-text">4-Week Cohort Schedule</h2>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">Cohort Alpha</span>
-            </div>
-            <p class="text-sm text-text-muted mt-1">
-              Classes release every Monday. Complete weekly assignments to unlock certificates and portfolio placement.
-            </p>
-          </div>
-
-          <!-- ADMIN QUICK OVERRIDE -->
-          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-3">
-            <i data-lucide="shield" class="w-5 h-5 text-amber-500"></i>
-            <div>
-              <p class="text-xs font-bold text-text">Admin Override Control</p>
-              <p class="text-[10px] text-text-muted">Test unlocking Week 2 ahead of schedule</p>
-            </div>
-            <button onclick="toggleWeek2Override()" id="btn-toggle-override" class="px-3 py-1.5 rounded-lg bg-amber-500 text-neutral-950 font-bold text-xs hover:opacity-90 transition-all">
-              Unlock Week 2
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 Weeks Timeline Cards -->
-        <div class="space-y-6">
-          <!-- Week 1 (Active / Unlocked) -->
-          <div class="rounded-2xl bg-surface border-2 border-primary/40 shadow-lifted overflow-hidden">
-            <div class="h-2 w-full bg-primary"></div>
-            <div class="p-6 space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1.5">
-                  <i data-lucide="check-circle" class="w-4 h-4"></i> Week 1 Unlocked (Active Now)
-                </span>
-                <span class="text-xs font-mono text-text-muted">Nov 23 - Nov 30</span>
-              </div>
-              <h3 class="text-2xl font-display font-bold text-text">Week 1: Product Foundations & Customer Discovery</h3>
-              <p class="text-sm text-text-muted leading-relaxed">
-                Master the Product Manager triad (Business, UX, Tech), understand the Mom Test customer interview methodology, and draft your first Product Requirements Document (PRD).
-              </p>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-                <div class="p-3 rounded-xl bg-surface-glass border border-border text-xs">
-                  <p class="font-semibold text-text">Class 1.1</p>
-                  <p class="text-text-muted mt-0.5">What is Product Management & Mindset</p>
-                </div>
-                <div class="p-3 rounded-xl bg-surface-glass border border-border text-xs">
-                  <p class="font-semibold text-text">Class 1.2</p>
-                  <p class="text-text-muted mt-0.5">User Research & Customer Interviews</p>
-                </div>
-                <div class="p-3 rounded-xl bg-surface-glass border border-border text-xs">
-                  <p class="font-semibold text-text">Class 1.3</p>
-                  <p class="text-text-muted mt-0.5">Drafting your First 1-Page PRD</p>
-                </div>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-glass border border-border flex items-center justify-between">
-                <div>
-                  <span class="text-xs font-semibold text-text">Weekly Assignment:</span>
-                  <p class="text-xs text-text-muted">Submit your 1-page PRD for an African payment or e-learning friction point.</p>
-                </div>
-                <button onclick="navigateTo('course-player')" class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-xl">
-                  Go to Classroom
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Week 2 (Locked / Unlocked via toggle) -->
-          <div id="week2-card" class="rounded-2xl bg-surface border border-border shadow-lifted overflow-hidden opacity-85">
-            <div id="week2-bar" class="h-2 w-full bg-border"></div>
-            <div class="p-6 space-y-4">
-              <div class="flex items-center justify-between">
-                <span id="week2-badge-large" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center gap-1.5">
-                  <i data-lucide="lock" class="w-4 h-4"></i> Locked — Unlocks Next Monday (Dec 1) at 9:00 AM WAT
-                </span>
-                <span class="text-xs font-mono text-text-muted">Dec 1 - Dec 7</span>
-              </div>
-              <h3 class="text-2xl font-display font-bold text-text">Week 2: Product Strategy, Roadmapping & Metrics</h3>
-              <p class="text-sm text-text-muted leading-relaxed">
-                Connect features to company outcomes. Define North Star Metrics, eliminate feature sprawl with RICE & MoSCoW prioritization, and build a strategic outcome roadmap.
-              </p>
-              <div class="p-4 rounded-xl bg-surface-glass border border-border flex items-center justify-between">
-                <p class="text-xs text-text-muted">Classes include: 2.1 North Star Metrics, 2.2 RICE Scoring, 2.3 User Story Mapping.</p>
-                <button id="week2-action-btn" class="px-4 py-2 bg-surface border border-border text-xs font-semibold text-text-muted cursor-not-allowed rounded-xl" disabled>
-                  Locked until Monday
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Week 3 (Locked) -->
-          <div class="rounded-2xl bg-surface border border-border shadow-sm overflow-hidden opacity-75">
-            <div class="h-2 w-full bg-border"></div>
-            <div class="p-6 space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-surface-glass text-text-muted border border-border flex items-center gap-1.5">
-                  <i data-lucide="lock" class="w-4 h-4"></i> Locked — Unlocks Monday Dec 8
-                </span>
-                <span class="text-xs font-mono text-text-muted">Dec 8 - Dec 14</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-text">Week 3: Product Design, Wireframing & Agile Delivery</h3>
-              <p class="text-xs text-text-muted">Collaborating with UI/UX designers in Figma, sprint rituals with engineering, and instrumentation with Mixpanel.</p>
-            </div>
-          </div>
-
-          <!-- Week 4 (Locked) -->
-          <div class="rounded-2xl bg-surface border border-border shadow-sm overflow-hidden opacity-75">
-            <div class="h-2 w-full bg-border"></div>
-            <div class="p-6 space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-surface-glass text-text-muted border border-border flex items-center gap-1.5">
-                  <i data-lucide="lock" class="w-4 h-4"></i> Locked — Unlocks Monday Dec 15
-                </span>
-                <span class="text-xs font-mono text-text-muted">Dec 15 - Dec 22</span>
-              </div>
-              <h3 class="text-xl font-display font-bold text-text">Week 4: Go-To-Market, Launch & Capstone Portfolio</h3>
-              <p class="text-xs text-text-muted">GTM launch strategies, A/B testing, Demo Day showcase presentation, and PM career interview preparation.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== TAB 3: ADMIN DASHBOARD (ANALYTICS & ACTIVITY TRACKING) ==================== -->
-      <div id="tab-admin-dashboard" class="tab-content space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <h2 class="text-3xl font-display font-bold text-text">Admin Cohort Control Center</h2>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-500 border border-amber-500/20">Instructor / Admin Access</span>
-            </div>
-            <p class="text-sm text-text-muted mt-1">
-              Track student watch time, video completion percentages, cohort unlocking dates, and Paystack transactions.
-            </p>
-          </div>
-          <button onclick="openModal('supabase-modal')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm">
-            <i data-lucide="database" class="w-4 h-4"></i> Supabase Setup Info
-          </button>
-        </div>
-
-        <!-- Metric Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div class="p-5 rounded-2xl bg-surface border border-border shadow-lifted">
-            <p class="text-xs text-text-muted font-semibold">TOTAL COHORT STUDENTS</p>
-            <h3 class="text-3xl font-display font-bold text-text mt-1.5">148</h3>
-            <p class="text-[11px] text-emerald-500 mt-1 font-semibold">120 Free • 28 Certified Pro</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-surface border border-border shadow-lifted">
-            <p class="text-xs text-text-muted font-semibold">PAYSTACK REVENUE (NGN)</p>
-            <h3 class="text-3xl font-display font-bold text-emerald-500 mt-1.5">₦980,000</h3>
-            <p class="text-[11px] text-text-muted mt-1">28 Pro upgrades @ ₦35k</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-surface border border-border shadow-lifted">
-            <p class="text-xs text-text-muted font-semibold">WEEK 1 COMPLETION RATE</p>
-            <h3 class="text-3xl font-display font-bold text-primary mt-1.5">78.4%</h3>
-            <p class="text-[11px] text-emerald-500 mt-1 font-semibold">116 submitted PRD 1</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-surface border border-border shadow-lifted">
-            <p class="text-xs text-text-muted font-semibold">YOUTUBE WATCH TIME</p>
-            <h3 class="text-3xl font-display font-bold text-red-500 mt-1.5">412 hrs</h3>
-            <p class="text-[11px] text-text-muted mt-1">Via embedded player</p>
-          </div>
-        </div>
-
-        <!-- Student Activity & Watch Tracker Table -->
-        <div class="p-6 rounded-2xl bg-surface border border-border shadow-lifted space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-border">
-            <h4 class="font-display font-bold text-base text-text">Cohort Alpha: Student Activity & Progress</h4>
-            <span class="text-xs font-mono text-text-muted">Live Sync (Supabase PostgreSQL)</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead>
-                <tr class="border-b border-border text-text-muted font-semibold">
-                  <th class="pb-3">Student Name</th>
-                  <th class="pb-3">Track</th>
-                  <th class="pb-3">Week 1 Progress</th>
-                  <th class="pb-3">PRD Submission</th>
-                  <th class="pb-3">Paystack Status</th>
-                  <th class="pb-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-border/60">
-                <tr>
-                  <td class="py-3.5 font-semibold text-text">Ayodeji Adeleke</td>
-                  <td class="py-3.5"><span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold text-[10px]">Certified Pro</span></td>
-                  <td class="py-3.5"><span class="text-emerald-500 font-semibold">100% (3/3 Classes)</span></td>
-                  <td class="py-3.5"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-semibold">Reviewed (Grade A)</span></td>
-                  <td class="py-3.5 font-mono text-emerald-500">₦35,000 Paid</td>
-                  <td class="py-3.5 text-right"><button class="px-3 py-1 rounded-lg bg-surface border border-border hover:bg-surface-hover">View Profile</button></td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 font-semibold text-text">Chioma Nwosu</td>
-                  <td class="py-3.5"><span class="px-2 py-0.5 rounded-full bg-surface-glass border border-border text-text-muted font-semibold text-[10px]">Basic Free</span></td>
-                  <td class="py-3.5"><span class="text-primary font-semibold">66% (2/3 Classes)</span></td>
-                  <td class="py-3.5"><span class="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 text-[10px] font-semibold">Pending Review</span></td>
-                  <td class="py-3.5 font-mono text-text-muted">Free Track</td>
-                  <td class="py-3.5 text-right"><button class="px-3 py-1 rounded-lg bg-surface border border-border hover:bg-surface-hover">View Profile</button></td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 font-semibold text-text">Ibrahim Musa</td>
-                  <td class="py-3.5"><span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold text-[10px]">Certified Pro</span></td>
-                  <td class="py-3.5"><span class="text-emerald-500 font-semibold">100% (3/3 Classes)</span></td>
-                  <td class="py-3.5"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-semibold">Reviewed (Grade B+)</span></td>
-                  <td class="py-3.5 font-mono text-emerald-500">₦35,000 Paid</td>
-                  <td class="py-3.5 text-right"><button class="px-3 py-1 rounded-lg bg-surface border border-border hover:bg-surface-hover">View Profile</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== TAB 4: COMMUNITY & CAREERS ==================== -->
-      <div id="tab-community" class="tab-content space-y-8">
-        <h2 class="text-2xl font-display font-bold text-text">Product Management Community Discussions</h2>
-        <div class="p-6 rounded-2xl bg-surface border border-border shadow-lifted space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-border">
-            <span class="text-xs font-semibold text-secondary">Cohort Alpha Teardown Channel</span>
-            <button class="px-3 py-1.5 rounded-xl bg-secondary text-neutral-900 text-xs font-semibold">New Discussion</button>
-          </div>
-          <div class="space-y-3">
-            <div class="p-4 rounded-xl bg-surface-glass border border-border">
-              <h4 class="text-sm font-semibold text-text">Feedback on my Week 1 PRD: "B2B Agro-Logistics Tracking for Nigeria"</h4>
-              <p class="text-xs text-text-muted mt-1">Looking for a peer review from another PM student before the Sunday deadline...</p>
-              <div class="flex items-center gap-4 text-xs text-text-muted mt-3">
-                <span>💬 12 comments</span>
-                <span>❤️ 24 likes</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="tab-careers" class="tab-content space-y-8">
-        <h2 class="text-2xl font-display font-bold text-text">Vetted PM Job Openings for Cohort Graduates</h2>
-        <div class="p-6 rounded-2xl bg-surface border border-border shadow-lifted space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h4 class="text-base font-bold text-text">Associate Product Manager (APM)</h4>
-              <p class="text-xs text-text-muted">PayWave Africa • Lagos / Hybrid • ₦450,000 - ₦600,000 / mo</p>
-            </div>
-            <button onclick="alert('Your verified PM Course Certificate and PRD 1 have been submitted to PayWave Africa!')" class="px-4 py-2 bg-rose text-white text-xs font-semibold rounded-xl">
-              1-Click Apply with PM Proof
-            </button>
-          </div>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-border bg-surface text-text-muted mt-20 py-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-        <p class="font-display font-semibold text-text">LearnByte V2 — Product Management Masterclass</p>
-        <p class="text-text-muted">YouTube Video Player • 4-Week Cohort Gating • Paystack NGN • Supabase Postgres</p>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ==================== MODALS ==================== -->
-
-  <!-- 1. SUPABASE SETUP INSTRUCTIONS MODAL -->
-  <div id="supabase-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-2xl rounded-2xl bg-surface border border-border p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-border pb-3">
-        <div class="flex items-center gap-2">
-          <i data-lucide="database" class="w-5 h-5 text-emerald-500"></i>
-          <h3 class="font-display font-bold text-base text-text">Supabase Connection Guide</h3>
-        </div>
-        <button onclick="closeModal('supabase-modal')" class="text-text-muted hover:text-text"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-
-      <div class="space-y-4 text-xs">
-        <p class="text-text-muted">
-          Here is exactly what you need to do in Supabase to connect this bootcamp:
-        </p>
-
-        <div class="p-4 rounded-xl bg-surface-glass border border-border space-y-2">
-          <p class="font-bold text-text">1. Get your API Keys from Supabase Dashboard:</p>
-          <p class="text-text-muted">Go to <strong>Project Settings → API</strong> and copy these two values:</p>
-          <div class="p-2.5 rounded-lg bg-black font-mono text-[11px] text-emerald-400 space-y-1">
-            <p>NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co</p>
-            <p>NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</p>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-surface-glass border border-border space-y-2">
-          <p class="font-bold text-text">2. Run the Cohort Migration SQL:</p>
-          <p class="text-text-muted">
-            Open the Supabase <strong>SQL Editor</strong>, open the file <code class="text-primary font-mono font-bold">supabase/migrations/20261126_pm_cohorts.sql</code>, and click <strong>Run</strong>.
-          </p>
-          <p class="text-text-muted">
-            This creates: <code class="font-mono text-primary">cohorts</code>, <code class="font-mono text-primary">cohort_weeks</code>, <code class="font-mono text-primary">cohort_lessons</code>, <code class="font-mono text-primary">cohort_enrollments</code>, <code class="font-mono text-primary">cohort_lesson_progress</code>, and <code class="font-mono text-primary">certificates</code>.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl bg-surface-glass border border-border space-y-2">
-          <p class="font-bold text-text">3. Tell me your Keys:</p>
-          <p class="text-text-muted">
-            Send me your <code class="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and <code class="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> here in the chat, and I will link them directly into your <code class="font-mono">.env.local</code>!
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. PAYSTACK PAYMENT GATEWAY MODAL -->
-  <div id="paystack-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-surface border border-border p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-border pb-3">
-        <div class="flex items-center gap-2">
-          <i data-lucide="credit-card" class="w-5 h-5 text-primary"></i>
-          <h3 class="font-display font-bold text-base text-text">Paystack Bootcamp Checkout</h3>
-        </div>
-        <button onclick="closeModal('paystack-modal')" class="text-text-muted hover:text-text"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-
-      <div class="space-y-4 text-xs">
-        <div class="p-4 rounded-xl bg-surface-glass border border-border space-y-2">
-          <div class="flex justify-between items-center">
-            <span class="text-text-muted">Bootcamp Track:</span>
-            <span class="font-bold text-text">PM Certified Pro Track</span>
-          </div>
-          <div class="flex justify-between items-center">
-            <span class="text-text-muted">Tuition Fee:</span>
-            <span class="font-display font-bold text-base text-primary">₦35,000 NGN</span>
-          </div>
-          <div class="flex justify-between items-center text-[11px] text-text-muted">
-            <span>Basic Cohort Access:</span>
-            <span class="text-emerald-500 font-semibold">Free (Included)</span>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-primary/5 border border-primary/20 space-y-1">
-          <p class="font-semibold text-text">What Certified Pro Includes:</p>
-          <p class="text-text-muted">✓ Tamper-proof certificate verifiable by code</p>
-          <p class="text-text-muted">✓ 1-on-1 mentor PRD review</p>
-          <p class="text-text-muted">✓ Direct referral to hiring partners in Careers</p>
-        </div>
-
-        <div class="space-y-2">
-          <label class="text-[11px] font-semibold text-text">Paystack Public Key (pk_test_...):</label>
-          <input type="text" placeholder="pk_test_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl bg-surface border border-border text-xs font-mono">
-        </div>
-
-        <button onclick="alert('Simulating Paystack Checkout... Reference LB-TX-9018 created. Webhook verified! Certified Pro Track granted.'); closeModal('paystack-modal');" class="w-full py-3 rounded-xl bg-primary text-white font-semibold text-xs shadow-md shadow-primary/30 hover:opacity-90 transition-opacity">
-          Pay ₦35,000 with Paystack (Test Gateway)
+        <button onclick="showView('admin')" class="w-full py-2.5 rounded-xl border border-amber-500/30 text-amber-500 hover:bg-amber-500/10 font-bold text-xs transition-colors">
+          Sign In as Admin
         </button>
       </div>
     </div>
-  </div>
 
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] py-10 mt-auto text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 100 100" fill="none">
+          <rect x="14" y="14" width="32" height="32" rx="7" fill="#2563EB" />
+          <rect x="14" y="54" width="32" height="32" rx="7" fill="#0F172A" />
+          <rect x="54" y="54" width="32" height="32" rx="7" fill="#2563EB" />
+          <rect x="58" y="8" width="32" height="32" rx="7" transform="rotate(7 74 24)" fill="#10B981" />
+        </svg>
+        <span class="font-display font-bold text-slate-900 dark:text-white">LearnByte EdTech</span>
+        <span>• African Tech & Product Talent</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <button onclick="showView('home')" class="hover:text-slate-900 dark:hover:text-white">Home</button>
+        <button onclick="showView('classroom')" class="hover:text-slate-900 dark:hover:text-white">Classroom</button>
+        <button onclick="showView('bootcamp')" class="hover:text-slate-900 dark:hover:text-white">Live Bootcamp</button>
+        <button onclick="showView('admin')" class="hover:text-slate-900 dark:hover:text-white">Admin Hub</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     lucide.createIcons();
 
-    // Sideways nav expansion
-    const glassNav = document.getElementById('glass-nav');
-    glassNav.addEventListener('mouseenter', () => glassNav.classList.add('sidebar-expanded'));
-    glassNav.addEventListener('mouseleave', () => glassNav.classList.remove('sidebar-expanded'));
-
-    // Navigation state
-    const navButtons = {
-      'course-player': document.getElementById('nav-course-player'),
-      'curriculum': document.getElementById('nav-curriculum'),
-      'admin-dashboard': document.getElementById('nav-admin-dashboard'),
-      'community': document.getElementById('nav-community'),
-      'careers': document.getElementById('nav-careers')
-    };
-
-    const offsets = {
-      'course-player': 8,
-      'curriculum': 60,
-      'admin-dashboard': 112,
-      'community': 164,
-      'careers': 216
-    };
-
-    function navigateTo(tabId) {
-      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-      const activeTab = document.getElementById('tab-' + tabId);
-      if (activeTab) activeTab.classList.add('active');
-
-      const indicator = document.getElementById('lifted-pixel-indicator');
-      if (indicator && offsets[tabId] !== undefined) {
-        indicator.style.top = offsets[tabId] + 'px';
+    // View Switching Logic
+    function showView(viewId) {
+      document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) {
+        target.classList.add('active');
       }
-
-      Object.keys(navButtons).forEach(key => {
-        const btn = navButtons[key];
-        if (btn) {
-          if (key === tabId) {
-            btn.className = 'nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all bg-surface-glass font-semibold text-text border border-border shadow-xs';
-          } else {
-            btn.className = 'nav-btn relative flex items-center h-12 w-full rounded-2xl px-3 text-left transition-all text-text-muted hover:text-text hover:bg-surface-glass/60';
-          }
-        }
-      });
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
-    // Video Playlist Data
-    const lessonsData = {
+    // Weekly YouTube Video Links (State managed by Admin)
+    let weekVideos = {
       1: {
         title: '1.1 What is Product Management & The PM Mindset',
-        youtubeUrl: 'https://www.youtube-nocookie.com/embed/fA3tG34wM78?rel=0&modestbranding=1',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/fA3tG34wM78?rel=0&modestbranding=1',
+        label: 'WEEK 1 CLASS',
+        notes: 'In this foundational class, we unpack the core responsibilities of a Product Manager in modern technology teams. We explore the intersection of Business Viability, User Desirability, and Technical Feasibility, breaking down why PMs must focus on outcomes over outputs.'
       },
       2: {
-        title: '1.2 Customer Discovery & The Mom Test Interviews',
-        youtubeUrl: 'https://www.youtube-nocookie.com/embed/1hHMwLxN6EM?rel=0&modestbranding=1',
+        title: '2.1 North Star Metrics, OKRs & RICE Backlog Prioritization',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/1hHMwLxN6EM?rel=0&modestbranding=1',
+        label: 'WEEK 2 CLASS',
+        notes: 'Learn how to define your primary metric of customer value, eliminate executive pet projects objectively with the RICE score formula (Reach x Impact x Confidence / Effort), and build an executive roadmap.'
       },
       3: {
-        title: '1.3 Drafting Your First 1-Page PRD',
-        youtubeUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1',
+        title: '3.1 Figma Wireframes, User Flows & Running Agile Sprints',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1',
+        label: 'WEEK 3 CLASS',
+        notes: 'Explore how PMs collaborate with UI/UX designers, build low-fidelity Figma flows, write unambiguous user stories with acceptance criteria, and lead daily standups.'
+      },
+      4: {
+        title: '4.1 Go-To-Market Strategy, Product Launch & Capstone Portfolio',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1',
+        label: 'WEEK 4 CLASS',
+        notes: 'Preparing your product launch, orchestrating product-led growth (PLG), analyzing funnels with Mixpanel, and packaging your 4 weekly PRDs into a hiring portfolio.'
       }
     };
 
-    let currentLessonId = 1;
-    function selectLesson(id) {
-      currentLessonId = id;
-      const lesson = lessonsData[id];
-      if (lesson) {
-        document.getElementById('current-lesson-title').innerText = lesson.title;
-        document.getElementById('main-yt-iframe').src = lesson.youtubeUrl;
+    let activeWeek = 1;
+    let unlockedUpToWeek = 1; // Default Week 1 unlocked, 2-4 locked
+
+    function switchClassWeek(weekNum) {
+      if (weekNum > unlockedUpToWeek) {
+        alert('Week ' + weekNum + ' is locked until following Monday! You must complete Week ' + (weekNum - 1) + ' assessment first.');
+        return;
       }
-      lucide.createIcons();
-    }
-
-    function nextLesson() {
-      if (currentLessonId < 3) {
-        selectLesson(currentLessonId + 1);
-      } else {
-        alert('You completed all unlocked lessons for Week 1! Week 2 unlocks next Monday at 9:00 AM WAT.');
-      }
-    }
-
-    let isCompleted = false;
-    function toggleLessonComplete() {
-      isCompleted = !isCompleted;
-      const btn = document.getElementById('btn-complete-lesson');
-      if (isCompleted) {
-        btn.innerHTML = '<i data-lucide="check-check" class="w-4 h-4"></i> Completed!';
-        btn.className = 'px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm';
-      } else {
-        btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Mark Complete';
-        btn.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm';
-      }
-      lucide.createIcons();
-    }
-
-    // ADMIN OVERRIDE TO UNLOCK WEEK 2
-    let isWeek2Unlocked = false;
-    function toggleWeek2Override() {
-      isWeek2Unlocked = !isWeek2Unlocked;
-      const btn = document.getElementById('btn-toggle-override');
-      const week2Card = document.getElementById('week2-card');
-      const week2Bar = document.getElementById('week2-bar');
-      const week2Badge = document.getElementById('week2-badge-large');
-      const week2ActionBtn = document.getElementById('week2-action-btn');
-
-      // Sidebar items
-      const sidebarBadge = document.getElementById('week2-status-badge');
-      const sidebarCountdown = document.getElementById('week2-countdown-text');
-
-      if (isWeek2Unlocked) {
-        btn.innerText = 'Lock Week 2';
-        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-500 text-neutral-950 font-bold text-xs hover:opacity-90 transition-all';
-        week2Card.className = 'rounded-2xl bg-surface border-2 border-emerald-500/40 shadow-lifted overflow-hidden opacity-100 transition-all';
-        week2Bar.className = 'h-2 w-full bg-emerald-500';
-        week2Badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1.5';
-        week2Badge.innerHTML = '<i data-lucide="unlock" class="w-4 h-4"></i> Week 2 Unlocked (Admin Override Active)';
-        week2ActionBtn.innerText = 'Start Week 2 Classes';
-        week2ActionBtn.className = 'px-4 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-xl cursor-pointer hover:bg-emerald-700';
-        week2ActionBtn.disabled = false;
-        week2ActionBtn.onclick = () => { navigateTo('course-player'); alert('Week 2 is now unlocked in the player!'); };
-
-        if (sidebarBadge) {
-          sidebarBadge.innerText = 'UNLOCKED';
-          sidebarBadge.className = 'text-[10px] text-emerald-500 font-mono font-bold';
-          sidebarCountdown.innerText = '✓ Unlocked by Admin Override';
-        }
-      } else {
-        btn.innerText = 'Unlock Week 2';
-        btn.className = 'px-3 py-1.5 rounded-lg bg-amber-500 text-neutral-950 font-bold text-xs hover:opacity-90 transition-all';
-        week2Card.className = 'rounded-2xl bg-surface border border-border shadow-lifted overflow-hidden opacity-85 transition-all';
-        week2Bar.className = 'h-2 w-full bg-border';
-        week2Badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center gap-1.5';
-        week2Badge.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> Locked — Unlocks Next Monday (Dec 1) at 9:00 AM WAT';
-        week2ActionBtn.innerText = 'Locked until Monday';
-        week2ActionBtn.className = 'px-4 py-2 bg-surface border border-border text-xs font-semibold text-text-muted cursor-not-allowed rounded-xl';
-        week2ActionBtn.disabled = true;
-
-        if (sidebarBadge) {
-          sidebarBadge.innerText = 'LOCKED';
-          sidebarBadge.className = 'text-[10px] text-amber-500 font-mono';
-          sidebarCountdown.innerText = '⏳ Unlocks next Monday at 9:00 AM WAT';
+      activeWeek = weekNum;
+      
+      // Update Tab Styles
+      for (let i = 1; i <= 4; i++) {
+        const tabBtn = document.getElementById('tab-btn-week-' + i);
+        if (i === weekNum) {
+          tabBtn.className = 'p-4 rounded-2xl border-2 border-[#2563EB] bg-blue-500/5 text-left transition-all';
+        } else {
+          tabBtn.className = 'p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-left transition-all opacity-85';
         }
       }
+
+      // Update Video Player and Labels
+      const data = weekVideos[weekNum];
+      document.getElementById('classroom-yt-iframe').src = data.embedUrl;
+      document.getElementById('active-class-title').innerText = data.title;
+      document.getElementById('active-week-class-label').innerText = data.label;
+      document.getElementById('active-class-notes').innerText = data.notes;
+      document.getElementById('weekly-pdf-prompt').innerHTML = 'Submit your <strong>Week ' + weekNum + ' PRD (PDF or Google Doc link)</strong> for mentor review.';
+      
       lucide.createIcons();
+    }
+
+    // PDF Assessment Submission
+    function submitPdfAssessment() {
+      const link = document.getElementById('pdf-submission-input').value.trim();
+      if (!link) {
+        alert('Please paste a valid Google Drive, Notion, or PDF document link!');
+        return;
+      }
+      const badge = document.getElementById('pdf-status-badge');
+      badge.innerText = 'Submitted (Under Review)';
+      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-[#2563EB] border border-blue-500/20';
+      alert('Your Week ' + activeWeek + ' PDF Assessment has been submitted to the Admin dashboard for grading!');
+    }
+
+    // Quiz Submission
+    function submitQuiz() {
+      const selected = document.querySelector('input[name="quiz-opt"]:checked');
+      if (!selected) {
+        alert('Please select an answer to submit!');
+        return;
+      }
+      if (selected.value === '1') {
+        document.getElementById('quiz-passed-msg').classList.remove('hidden');
+        const badge = document.getElementById('quiz-status-badge');
+        badge.innerText = 'Passed (100%)';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20';
+        alert('Congratulations! Quiz passed with 100%.');
+      } else {
+        alert('Incorrect answer. Product Managers define the "Why" and "What" to solve user problems. Please try again!');
+      }
+    }
+
+    // Dynamic Certificate Name Update
+    function updateCertPreview() {
+      const name = document.getElementById('cert-recipient-name').value.trim() || 'Ayodeji Adeleke';
+      document.getElementById('cert-rendered-name').innerText = name;
+    }
+
+    function payForCertificate() {
+      const name = document.getElementById('cert-recipient-name').value.trim();
+      if (!name) {
+        alert('Please input your name first!');
+        return;
+      }
+      alert('Paystack Gateway: Initializing ₦15,000 certification fee for ' + name + '...\n\nPayment successful! Your official certificate ID LB-PM-2026-X89 is ready.');
+    }
+
+    function openPaystackLiveModal() {
+      alert('Paystack Gateway: Enrolling in Live Executive Bootcamp (₦75,000 NGN)...\n\nTransaction Reference: LB-LIVE-8891\nPayment verified! Welcome to the Live Cohort with Weekend Coaching Calls.');
+    }
+
+    // Admin Updates YouTube Links
+    function applyAdminYouTubeUpdates() {
+      const w1 = document.getElementById('admin-yt-week-1').value.trim();
+      const w2 = document.getElementById('admin-yt-week-2').value.trim();
+      
+      if (w1) {
+        const id1 = extractYTId(w1);
+        if (id1) weekVideos[1].embedUrl = 'https://www.youtube-nocookie.com/embed/' + id1 + '?rel=0&modestbranding=1';
+      }
+      if (w2) {
+        const id2 = extractYTId(w2);
+        if (id2) weekVideos[2].embedUrl = 'https://www.youtube-nocookie.com/embed/' + id2 + '?rel=0&modestbranding=1';
+      }
+
+      // Admin can unlock Week 2 for students
+      unlockedUpToWeek = 2;
+      const w2Badge = document.getElementById('week-2-lock-badge');
+      if (w2Badge) {
+        w2Badge.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-500"></i> <span class="text-emerald-500">Unlocked</span>';
+      }
+
+      alert('Admin settings saved! Week 1 & 2 YouTube links updated and Week 2 is now unlocked for students in the classroom.');
+      switchClassWeek(1);
+    }
+
+    function extractYTId(url) {
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      const match = url.match(regExp);
+      return (match && match[2].length == 11) ? match[2] : null;
+    }
+
+    function saveAdminSettings() {
+      applyAdminYouTubeUpdates();
     }
 
     function toggleTheme() {
       const html = document.documentElement;
-      const isDark = html.classList.contains('dark');
-      if (isDark) {
+      if (html.classList.contains('dark')) {
         html.classList.remove('dark');
+        document.getElementById('theme-icon').setAttribute('data-lucide', 'moon');
       } else {
         html.classList.add('dark');
+        document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
       }
       lucide.createIcons();
     }
 
-    function openModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-      lucide.createIcons();
-    }
-
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
+    function loginUser(name) {
+      document.getElementById('student-display-name').innerText = name;
+      document.getElementById('cert-recipient-name').value = name;
+      updateCertPreview();
+      showView('classroom');
+      alert('Welcome back, ' + name + '! You are in the PM Classroom.');
     }
   </script>
 </body>
