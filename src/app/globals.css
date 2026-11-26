@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* LearnByte V2 Light Theme Design Tokens */
+    --bg: #F6F7FB;
+    --surface: #FFFFFF;
+    --surface-glass: rgba(255, 255, 255, 0.62);
+    --surface-hover: rgba(240, 243, 250, 0.85);
+    --text: #0B1020;
+    --text-muted: #586177;
+    --border: #E2E5F0;
+
+    /* Division Colors */
+    --primary: #5B3DF5; /* Academy Violet */
+    --primary-hover: #482BD9;
+    --primary-muted: rgba(91, 61, 245, 0.1);
+
+    --secondary: #0E9F8E; /* Community Teal */
+    --secondary-hover: #0B8072;
+    --secondary-muted: rgba(14, 159, 142, 0.1);
+
+    --tertiary: #F59E0B; /* Labs Amber */
+    --tertiary-hover: #D97706;
+    --tertiary-muted: rgba(245, 158, 11, 0.1);
+
+    --rose: #E11D48; /* Careers Rose */
+    --rose-hover: #BE123C;
+    --rose-muted: rgba(225, 29, 72, 0.1);
+
+    --success: #16A34A;
+    --danger: #DC2626;
+
+    --radius: 16px;
+    --radius-pill: 9999px;
+
+    /* Glass Effect Border & Highlights */
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-shadow: 0 12px 36px 0 rgba(11, 16, 32, 0.08);
+  }
+
+  .dark {
+    /* LearnByte V2 Dark Theme Design Tokens */
+    --bg: #080A12;
+    --surface: #11141F;
+    --surface-glass: rgba(20, 24, 40, 0.55);
+    --surface-hover: rgba(30, 36, 58, 0.85);
+    --text: #EDEFFA;
+    --text-muted: #9AA3BC;
+    --border: rgba(255, 255, 255, 0.08);
+
+    /* Division Colors (tuned for WCAG AA dark mode) */
+    --primary: #8C79FF; /* Academy Violet Dark */
+    --primary-hover: #A394FF;
+    --primary-muted: rgba(140, 121, 255, 0.15);
+
+    --secondary: #2DD4BF; /* Community Teal Dark */
+    --secondary-hover: #5EEAD4;
+    --secondary-muted: rgba(45, 212, 191, 0.15);
+
+    --tertiary: #FBBF24; /* Labs Amber Dark */
+    --tertiary-hover: #FCD34D;
+    --tertiary-muted: rgba(251, 191, 36, 0.15);
+
+    --rose: #FB7185; /* Careers Rose Dark */
+    --rose-hover: #FDA4AF;
+    --rose-muted: rgba(251, 113, 133, 0.15);
+
+    --success: #4ADE80;
+    --danger: #F87171;
+
+    /* Glass Effect Border & Highlights */
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), "Sora", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono), "JetBrains Mono", monospace;
+  }
+}
+
+/* Glass Navigation & Glass Surface Utilities */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Reduced transparency fallback */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-card {
+    background: var(--surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--border) !important;
+  }
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
