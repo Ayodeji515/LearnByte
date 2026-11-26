@@ -146,3 +146,4 @@ alter table public.certificates enable row level security;
 create policy "Certificates are publicly verifiable"
   on public.certificates for select
   using (true);
+
