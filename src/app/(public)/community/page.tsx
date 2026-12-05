@@ -1,13 +1,12 @@
 import React from "react";
-import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GlassNavigation } from "@/components/layout/glass-navigation";
 import { PageHeader } from "@/components/shared/page-header";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, Calendar, Users, Heart, Share2, Plus } from "lucide-react";
+import { MessageSquare, Calendar, Heart, Plus } from "lucide-react";
 
 const sampleDiscussions = [
   {

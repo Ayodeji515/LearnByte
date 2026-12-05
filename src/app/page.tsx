@@ -11,10 +11,7 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Code2,
-  Layers,
   Search,
-  ExternalLink,
   Laptop,
   Check,
   Copy,
@@ -27,11 +24,12 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { StatCard } from "@/components/shared/stat-card";
-import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 
+type ProductDivision = Extract<DivisionType, "academy" | "community" | "labs" | "careers">;
+
 export default function HomePage() {
-  const [selectedDivision, setSelectedDivision] = React.useState<DivisionType>("academy");
+  const [selectedDivision, setSelectedDivision] = React.useState<ProductDivision>("academy");
   const [copiedToken, setCopiedToken] = React.useState<string | null>(null);
 
   const copyToClipboard = (text: string, token: string) => {
@@ -42,7 +40,7 @@ export default function HomePage() {
 
   const divisions = [
     {
-      id: "academy" as DivisionType,
+      id: "academy" as ProductDivision,
       name: "Academy",
       role: "Learn",
       color: "var(--primary)",
@@ -56,7 +54,7 @@ export default function HomePage() {
       features: ["Modular video & text curriculum", "Automated progress tracking", "Verifiable tamper-proof certificates"],
     },
     {
-      id: "community" as DivisionType,
+      id: "community" as ProductDivision,
       name: "Community",
       role: "Belong",
       color: "var(--secondary)",
@@ -70,7 +68,7 @@ export default function HomePage() {
       features: ["Topic-specific study channels", "Events directory with 1-click RSVP", "Admin-moderated peer feedback"],
     },
     {
-      id: "labs" as DivisionType,
+      id: "labs" as ProductDivision,
       name: "Labs",
       role: "Build",
       color: "var(--tertiary)",
@@ -84,7 +82,7 @@ export default function HomePage() {
       features: ["Cross-functional product teams", "Live portfolio showcase links", "Team recruitment and applications"],
     },
     {
-      id: "careers" as DivisionType,
+      id: "careers" as ProductDivision,
       name: "Careers",
       role: "Launch",
       color: "var(--rose)",
@@ -108,7 +106,7 @@ export default function HomePage() {
         activeItemOverride={selectedDivision}
         onSelect={(id) => {
           if (["academy", "community", "labs", "careers"].includes(id)) {
-            setSelectedDivision(id as DivisionType);
+            setSelectedDivision(id as ProductDivision);
           }
         }}
       />

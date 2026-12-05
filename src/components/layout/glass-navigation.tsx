@@ -9,13 +9,6 @@ import {
   FlaskConical,
   Briefcase,
   LayoutDashboard,
-  BookOpen,
-  Bell,
-  User,
-  ShieldAlert,
-  FolderGit2,
-  Sparkles,
-  ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
@@ -199,7 +192,7 @@ export function GlassNavigation({
               }}
             />
 
-            {items.map((item, index) => {
+              {items.map((item) => {
               const Icon = item.icon;
               const isActive = item.id === activeItem;
               const divColors = divisionColorMap[item.division];

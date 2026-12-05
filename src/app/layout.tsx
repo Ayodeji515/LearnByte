@@ -1,25 +1,6 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "LearnByte — Learn. Belong. Build. Launch.",
@@ -37,7 +18,6 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${sora.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-bg text-text antialiased selection:bg-primary/20 selection:text-primary transition-colors duration-200">
         <ThemeProvider

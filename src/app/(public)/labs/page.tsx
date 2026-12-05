@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GlassNavigation } from "@/components/layout/glass-navigation";
@@ -7,7 +6,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FlaskConical, Users, Github, Globe, ArrowUpRight, Plus } from "lucide-react";
+import { Users, Github, Plus } from "lucide-react";
 
 const sampleProjects = [
   {

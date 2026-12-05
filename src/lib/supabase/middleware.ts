@@ -6,10 +6,18 @@ export async function updateSession(request: NextRequest) {
     request,
   });
 
+  const path = request.nextUrl.pathname;
+  const isProtectedRoute = path.startsWith("/student") || path.startsWith("/instructor") || path.startsWith("/admin");
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
+    if (isProtectedRoute) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.searchParams.set("next", path);
+      return NextResponse.redirect(url);
+    }
     return supabaseResponse;
   }
 
@@ -37,11 +45,32 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // Role routing & protection
-  const path = request.nextUrl.pathname;
   if (!user && (path.startsWith("/student") || path.startsWith("/instructor") || path.startsWith("/admin"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
+    url.searchParams.set("next", path);
     return NextResponse.redirect(url);
+  }
+
+  if (user && isProtectedRoute) {
+    const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+    const role = profile?.role;
+    if (!role) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "?error=profile";
+      return NextResponse.redirect(url);
+    }
+    const isAdmin = role === "admin";
+    const isInstructor = role === "instructor" || isAdmin;
+    const allowed = path.startsWith("/admin") ? isAdmin : path.startsWith("/instructor") ? isInstructor : role === "student";
+
+    if (!allowed) {
+      const url = request.nextUrl.clone();
+      url.pathname = isAdmin ? "/admin" : isInstructor ? "/instructor" : "/student";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
   }
 
   return supabaseResponse;

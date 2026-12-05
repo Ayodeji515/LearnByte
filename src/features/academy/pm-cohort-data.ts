@@ -21,7 +21,7 @@ export interface CohortWeek {
     title: string;
     description: string;
     deliverable: string;
-  };5
+  };
   lessons: Lesson[];
 }
 

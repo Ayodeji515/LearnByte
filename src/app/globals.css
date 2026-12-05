@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-sans: "Segoe UI";
+    --font-display: "Trebuchet MS";
+    --font-mono: "Cascadia Code";
     /* LearnByte V2 Light Theme Design Tokens */
     --bg: #F6F7FB;
     --surface: #FFFFFF;

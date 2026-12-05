@@ -6,10 +6,10 @@ import { GlassNavigation } from "@/components/layout/glass-navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Award, FlaskConical, Briefcase, Play, ArrowRight, CheckCircle2 } from "lucide-react";
+import { BookOpen, Award, FlaskConical, Briefcase, Play } from "lucide-react";
 
 export default function StudentDashboard() {
   return (

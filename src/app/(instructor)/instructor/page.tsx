@@ -1,15 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { GlassNavigation } from "@/components/layout/glass-navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Plus, Users, Wallet, BookOpen, Clock, ArrowUpRight } from "lucide-react";
+import { Plus, Users, Wallet, BookOpen, Clock } from "lucide-react";
 import { formatNaira } from "@/lib/utils";
 
 export default function InstructorDashboard() {

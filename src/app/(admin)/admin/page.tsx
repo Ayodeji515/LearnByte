@@ -1,15 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { GlassNavigation } from "@/components/layout/glass-navigation";
 import { Navbar } from "@/components/layout/navbar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Users, DollarSign, CheckCircle2, XCircle, AlertTriangle } from "lucide-react";
+import { ShieldCheck, Users, DollarSign, AlertTriangle } from "lucide-react";
 import { formatNaira } from "@/lib/utils";
 
 export default function AdminDashboard() {
@@ -71,7 +70,7 @@ export default function AdminDashboard() {
                     <Badge variant="labs" size="sm">Pending Review</Badge>
                   </div>
                   <p className="text-xs text-text-muted mt-1">
-                    Senior Cloud Architect at AWS Partner. Proposing course: "Distributed Systems with Go & GCP".
+                    Senior Cloud Architect at AWS Partner. Proposing course: &quot;Distributed Systems with Go &amp; GCP&quot;.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
